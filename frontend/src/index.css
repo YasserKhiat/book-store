@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #0f172a;
+  --surface: #f6f9fe;
+  --text: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  background:
+    radial-gradient(circle at 10% 10%, #d7eaff 0%, rgba(215, 234, 255, 0) 34%),
+    radial-gradient(circle at 85% 20%, #d7fff1 0%, rgba(215, 255, 241, 0) 28%),
+    radial-gradient(circle at 70% 88%, #fff2d6 0%, rgba(255, 242, 214, 0) 22%),
+    var(--surface);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.bg-auth-gradient {
+  background:
+    linear-gradient(120deg, rgba(20, 87, 183, 0.2), rgba(56, 189, 248, 0.16)),
+    radial-gradient(circle at 15% 20%, rgba(76, 201, 240, 0.22), rgba(76, 201, 240, 0) 38%),
+    radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.2), rgba(251, 191, 36, 0) 33%),
+    #f5f8ff;
+}
+
+.bg-auth-aurora {
+  background:
+    radial-gradient(circle at 10% 12%, rgba(228, 190, 144, 0.28), rgba(228, 190, 144, 0) 34%),
+    radial-gradient(circle at 86% 84%, rgba(205, 161, 110, 0.2), rgba(205, 161, 110, 0) 28%),
+    radial-gradient(circle at 72% 18%, rgba(158, 118, 79, 0.14), rgba(158, 118, 79, 0) 30%),
+    linear-gradient(155deg, #fffdf9, #fcf6ee 45%, #f8f1e7);
+}
+
+.font-auth-body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.font-book-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.auth-card-in {
+  animation: auth-fade-slide 0.48s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+}
+
+.auth-form-in {
+  animation: auth-slide-right 0.56s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+}
+
+@keyframes auth-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes auth-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+main > * {
+  animation: fade-up 0.35s ease-out;
+}
