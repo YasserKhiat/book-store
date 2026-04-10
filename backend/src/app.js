@@ -24,6 +24,13 @@ const frontendOrigins = (process.env.FRONTEND_URL || "http://localhost:5173")
 const sessionSecret = process.env.SESSION_SECRET || process.env.JWT_SECRET || "book-store-session-secret";
 const mongoUri = process.env.MONGO_URI;
 
+function getFrontendBaseUrl() {
+  return (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)[0] || "http://localhost:5173";
+}
+
 const sessionOptions = {
   secret: sessionSecret,
   resave: false,
@@ -78,6 +85,14 @@ app.use("/uploads", express.static(path.join(__dirname, "../public/uploads")));
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok" });
+});
+
+app.get(["/auth/callback", "/api/auth/callback"], (req, res) => {
+  const baseUrl = getFrontendBaseUrl().replace(/\/$/, "");
+  const params = new URLSearchParams(req.query).toString();
+  const nextUrl = `${baseUrl}/auth/callback${params ? `?${params}` : ""}`;
+
+  return res.redirect(nextUrl);
 });
 
 app.use("/api/auth", authRouter);

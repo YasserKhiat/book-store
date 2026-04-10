@@ -14,7 +14,7 @@ function DashboardPage() {
   const stats = [
     { label: 'Catalog Items', value: books.length, accent: 'bg-brand-50 text-brand-700' },
     { label: 'Total Orders', value: orders.length, accent: 'bg-indigo-50 text-indigo-700' },
-    { label: 'Registered Clients', value: clients.length, accent: 'bg-emerald-50 text-emerald-700' },
+    ...(role === 'admin' ? [{ label: 'Registered Clients', value: clients.length, accent: 'bg-emerald-50 text-emerald-700' }] : []),
     { label: 'Categories', value: categories.length, accent: 'bg-amber-50 text-amber-700' },
   ]
 

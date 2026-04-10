@@ -19,7 +19,7 @@ function Sidebar({ mobileOpen, onClose }) {
   return (
     <>
       <aside className="hidden w-64 flex-col border-r border-slate-200 bg-white p-5 lg:flex">
-        <BrandSection />
+        <BrandSection role={role} />
         <NavMenu links={links} />
       </aside>
 
@@ -30,18 +30,20 @@ function Sidebar({ mobileOpen, onClose }) {
           mobileOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <BrandSection />
+        <BrandSection role={role} />
         <NavMenu links={links} onNavigate={onClose} />
       </aside>
     </>
   )
 }
 
-function BrandSection() {
+function BrandSection({ role }) {
+  const hubTitle = role === 'admin' ? 'Admin Hub' : 'Client Hub'
+
   return (
     <div>
       <p className="text-xs uppercase tracking-[0.18em] text-brand-600">Book Store</p>
-      <h1 className="mt-2 text-2xl font-bold text-slate-900">Admin Hub</h1>
+      <h1 className="mt-2 text-2xl font-bold text-slate-900">{hubTitle}</h1>
       <p className="mt-1 text-sm text-slate-500">Modern commerce operations</p>
     </div>
   )

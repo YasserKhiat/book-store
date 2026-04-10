@@ -2,7 +2,10 @@ const Client = require("../models/Client");
 const { signAuthToken } = require("../utils/token");
 
 function getFrontendBaseUrl() {
-  return process.env.FRONTEND_URL || "http://localhost:5173";
+  return (process.env.FRONTEND_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean)[0] || "http://localhost:5173";
 }
 
 function sanitizeUser(user) {

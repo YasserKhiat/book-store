@@ -16,7 +16,7 @@ export default defineConfig({
         target: 'http://localhost:4000',
         changeOrigin: true,
       },
-      '/auth': {
+      '^/auth/(google|facebook|discord)(/callback)?$': {
         target: 'http://localhost:4000',
         changeOrigin: true,
       },

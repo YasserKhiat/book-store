@@ -8,9 +8,11 @@ import { useAuth } from '../context/AuthContext'
 
 function ItemsPage() {
   const { searchTerm } = useOutletContext()
-  const { books, loading, submitting, deleteBook, searchBooks } = useAppData()
+  const { books, loading, submitting, createOrder, deleteBook, searchBooks } = useAppData()
   const { role } = useAuth()
   const [selectedBook, setSelectedBook] = useState(null)
+  const [orderBook, setOrderBook] = useState(null)
+  const [orderQuantity, setOrderQuantity] = useState(1)
   const [searching, setSearching] = useState(false)
   const [visibleBooks, setVisibleBooks] = useState(books)
 
@@ -58,7 +60,19 @@ function ItemsPage() {
         <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {displayBooks.length ? (
             displayBooks.map((book) => (
-              <BookCard key={book._id} book={book} onDelete={(candidate) => setSelectedBook(candidate)} />
+              <BookCard
+                key={book._id}
+                book={book}
+                onDelete={(candidate) => {
+                  if (role === 'admin') {
+                    setSelectedBook(candidate)
+                    return
+                  }
+
+                  setOrderBook(candidate)
+                  setOrderQuantity(1)
+                }}
+              />
             ))
           ) : (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500 sm:col-span-2 xl:col-span-3">
@@ -87,6 +101,49 @@ function ItemsPage() {
           loading={submitting}
           confirmText="Delete"
         />
+      ) : null}
+
+      {role === 'client' ? (
+        <Modal
+          open={Boolean(orderBook)}
+          title="Place an order"
+          description={orderBook ? `Create an order for ${orderBook.title}.` : ''}
+          onClose={() => {
+            setOrderBook(null)
+            setOrderQuantity(1)
+          }}
+          onConfirm={async () => {
+            if (!orderBook) {
+              return
+            }
+
+            const success = await createOrder({
+              items: [{ book: orderBook._id, quantity: Number(orderQuantity) }],
+            })
+
+            if (success) {
+              setOrderBook(null)
+              setOrderQuantity(1)
+            }
+          }}
+          loading={submitting}
+          confirmText="Place Order"
+          confirmVariant="primary"
+        >
+          <label className="grid gap-2 text-sm text-slate-700">
+            Quantity
+            <input
+              type="number"
+              min="1"
+              value={orderQuantity}
+              onChange={(event) => {
+                const nextValue = Number(event.target.value)
+                setOrderQuantity(Number.isNaN(nextValue) || nextValue < 1 ? 1 : nextValue)
+              }}
+              className="rounded-xl border border-slate-200 px-3 py-2 outline-none transition focus:border-brand-300"
+            />
+          </label>
+        </Modal>
       ) : null}
     </div>
   )
